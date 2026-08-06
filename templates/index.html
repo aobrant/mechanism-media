@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mechanism Media is an international medical communication studio combining strategy, scientific storytelling, film, animation and digital production." />
+  <title>Mechanism Media — Scientific Communication Studio</title>
+  <style>
+    :root{
+      --bg:#080b0f;
+      --bg-soft:#0f141a;
+      --panel:#131a22;
+      --line:rgba(255,255,255,.11);
+      --text:#f5f7fa;
+      --muted:#aab4c0;
+      --accent:#a6ffcb;
+      --accent-2:#87b9ff;
+      --max:1240px;
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 78% 4%, rgba(80,124,255,.15), transparent 30%),
+        radial-gradient(circle at 18% 22%, rgba(87,255,180,.08), transparent 25%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin:auto}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:var(--accent);
+    }
+    .eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(3.4rem,8vw,8.2rem);line-height:.91;letter-spacing:-.065em;margin-bottom:28px}
+    h2{font-size:clamp(2.3rem,5vw,5.3rem);line-height:.98;letter-spacing:-.05em;margin-bottom:24px}
+    h3{font-size:1.35rem;letter-spacing:-.02em}
+    .lead{font-size:clamp(1.15rem,2vw,1.55rem);color:#d6dde6;max-width:790px}
+    .muted{color:var(--muted)}
+    .section{padding:120px 0;border-top:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+    .section-head p{max-width:570px;margin-left:auto}
+    header{
+      position:fixed;inset:0 0 auto;z-index:100;
+      backdrop-filter:blur(20px);background:rgba(8,11,15,.72);border-bottom:1px solid var(--line)
+    }
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.03em;font-size:1.08rem}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:28px;align-items:center;color:#cbd3dc;font-size:.92rem}
+    .nav-links a:hover{color:white}
+    .button{
+      display:inline-flex;align-items:center;justify-content:center;gap:12px;
+      min-height:50px;padding:0 22px;border:1px solid var(--line);border-radius:999px;
+      transition:.25s ease;cursor:pointer;background:transparent;color:white
+    }
+    .button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+    .button.primary{background:var(--accent);color:#07120c;border-color:transparent;font-weight:750}
+    .button.dark{background:#0a0e13}
+    .menu-toggle{display:none;background:none;color:white;border:0;font-size:1.5rem}
+    .hero{min-height:100vh;padding:160px 0 70px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:70px;align-items:end}
+    .hero-copy strong{color:var(--accent)}
+    .hero-side{padding-bottom:12px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .hero-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+    .meta-card{padding:20px 0;border-top:1px solid var(--line)}
+    .meta-card b{display:block;font-size:1.1rem;margin-bottom:4px}
+    .orb{
+      position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:140px;
+      background:radial-gradient(circle at 36% 32%,rgba(255,255,255,.8),rgba(128,191,255,.28) 8%,rgba(80,90,255,.14) 31%,transparent 65%);
+      filter:blur(1px);opacity:.75;pointer-events:none
+    }
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+    .ticker-track{display:flex;width:max-content;gap:52px;padding:18px 0;animation:ticker 30s linear infinite;text-transform:uppercase;letter-spacing:.15em;font-size:.74rem;color:#9da9b6}
+    @keyframes ticker{to{transform:translateX(-50%)}}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      min-height:290px;padding:30px;border:1px solid var(--line);border-radius:var(--radius);
+      background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      transition:.3s ease;display:flex;flex-direction:column
+    }
+    .card:hover{transform:translateY(-5px);border-color:rgba(166,255,203,.38)}
+    .card-index{font-size:.78rem;color:var(--accent);margin-bottom:auto}
+    .card p{color:var(--muted);margin-bottom:0}
+    .card h3{margin-top:70px}
+    .process{counter-reset:step}
+    .process-row{
+      display:grid;grid-template-columns:100px 1fr 1fr;gap:34px;padding:34px 0;border-top:1px solid var(--line)
+    }
+    .process-row:before{
+      counter-increment:step;content:"0" counter(step);color:var(--accent);font-size:.8rem;letter-spacing:.12em
+    }
+    .process-row h3{font-size:1.65rem}
+    .process-row p{color:var(--muted);max-width:570px}
+    .cases{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+    .case{
+      min-height:500px;border:1px solid var(--line);border-radius:30px;overflow:hidden;position:relative;
+      padding:34px;background:#111820;display:flex;flex-direction:column;isolation:isolate
+    }
+    .case:after{
+      content:"";position:absolute;inset:0;z-index:-1;
+      background:
+        linear-gradient(to top,rgba(4,8,12,.98),rgba(4,8,12,.22) 65%),
+        radial-gradient(circle at 75% 25%,rgba(135,185,255,.42),transparent 28%),
+        radial-gradient(circle at 30% 40%,rgba(166,255,203,.17),transparent 33%);
+    }
+    .case.large{grid-column:span 7}.case.small{grid-column:span 5}
+    .case-tag{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+    .case-content{margin-top:auto;max-width:640px}
+    .case h3{font-size:clamp(2rem,4vw,4rem);line-height:.98;margin-bottom:16px}
+    .case p{color:#c5ced8}
+    .case ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .case li{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:.78rem;color:#c8d1db}
+
+    .portfolio-shell{
+      position:relative;border:1px solid var(--line);border-radius:32px;overflow:hidden;
+      background:#05080c;box-shadow:0 28px 80px rgba(0,0,0,.35)
+    }
+    .portfolio-window{
+      aspect-ratio:16/9;position:relative;display:grid;place-items:center;
+      background:
+        linear-gradient(135deg,rgba(135,185,255,.22),transparent 45%),
+        radial-gradient(circle at 68% 34%,rgba(166,255,203,.24),transparent 22%),
+        #0c1218;
+    }
+    .portfolio-window video,.portfolio-window iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .portfolio-placeholder{text-align:center;max-width:620px;padding:36px;z-index:2}
+    .play-button{
+      width:90px;height:90px;border-radius:50%;display:grid;place-items:center;margin:0 auto 24px;
+      border:1px solid rgba(255,255,255,.32);background:rgba(8,11,15,.5);font-size:2rem;
+      backdrop-filter:blur(10px)
+    }
+    .portfolio-placeholder p{color:#cbd5df}
+    .portfolio-caption{
+      display:flex;justify-content:space-between;gap:24px;align-items:center;
+      padding:22px 26px;border-top:1px solid var(--line);color:var(--muted)
+    }
+
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .metric{padding:30px 0;border-top:1px solid var(--line)}
+    .metric strong{display:block;font-size:clamp(2.3rem,5vw,4.5rem);letter-spacing:-.06em}
+    .metric span{color:var(--muted)}
+    .quote{
+      padding:70px;border-radius:32px;border:1px solid var(--line);
+      background:linear-gradient(120deg,rgba(166,255,203,.07),rgba(135,185,255,.08))
+    }
+    .quote p{font-size:clamp(2rem,4vw,4.4rem);line-height:1.05;letter-spacing:-.05em;max-width:1050px;margin-bottom:30px}
+    .quote small{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+    .about-grid .sticky{position:sticky;top:120px;align-self:start}
+    .about-copy p{font-size:1.15rem;color:#c9d1db;margin-bottom:28px}
+    .contact{padding-bottom:70px}
+    .contact-panel{
+      display:grid;grid-template-columns:1fr 1fr;gap:70px;padding:62px;border-radius:34px;
+      background:var(--accent);color:#07120c
+    }
+    .contact-panel h2{font-size:clamp(3rem,6vw,6rem)}
+    .contact-panel p{color:#284237}
+    form{display:grid;gap:14px}
+    input,textarea{
+      width:100%;border:0;border-bottom:1px solid rgba(7,18,12,.32);background:transparent;
+      padding:16px 0;outline:none;color:#07120c
+    }
+    textarea{min-height:120px;resize:vertical}
+    ::placeholder{color:rgba(7,18,12,.62)}
+    footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted)}
+    .footer-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#0b1016;padding:24px 20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .nav-links.open{display:flex}.menu-toggle{display:block}
+      .hero-grid,.section-head,.about-grid,.contact-panel{grid-template-columns:1fr}
+      .hero{min-height:auto}.hero-side{max-width:650px}
+      .grid-3{grid-template-columns:1fr}
+      .process-row{grid-template-columns:60px 1fr}.process-row p{grid-column:2}
+      .case.large,.case.small{grid-column:1/-1}
+      .metrics{grid-template-columns:repeat(2,1fr)}
+      .about-grid .sticky{position:static}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(calc(100% - 28px),var(--max))}
+      .section{padding:84px 0}.hero{padding-top:130px}
+      h1{font-size:3.4rem}.hero-meta{grid-template-columns:1fr}
+      .metrics{grid-template-columns:1fr 1fr}
+      .quote,.contact-panel{padding:32px 24px}
+      .case{min-height:430px;padding:26px}
+      .portfolio-caption{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" style="display:flex;align-items:center"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Mechanism Media" style="height:42px;width:auto"></a>
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Video Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a class="button" href="#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="orb"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Scientific communication studio</span>
+          <h1>Science changes medicine.<br><strong>Communication makes it happen.</strong></h1>
+          <p class="lead">Mechanism Media helps pharmaceutical, biotechnology and medical device companies transform complex science into communication that physicians, patients and investors can understand, trust and remember.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Discuss your project ↗</a>
+            <a class="button" href="#portfolio">Watch portfolio</a>
+            <a class="button" href="mechanism-media-presentation.pdf" download>Download presentation ↓</a>
+          </div>
+        </div>
+        <aside class="hero-side reveal">
+          <p class="muted">We combine communication strategy, medical filmmaking, scientific animation and digital production within one international team.</p>
+          <div class="hero-meta">
+            <div class="meta-card"><b>Bratislava</b><span class="muted">European base</span></div>
+            <div class="meta-card"><b>Worldwide</b><span class="muted">Production network</span></div>
+            <div class="meta-card"><b>Healthcare</b><span class="muted">Specialist focus</span></div>
+            <div class="meta-card"><b>End-to-end</b><span class="muted">Strategy to delivery</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>Communication Strategy</span><span>Medical Films</span><span>Scientific Animation</span><span>Patient Stories</span><span>KOL Content</span><span>Digital Platforms</span>
+        <span>Communication Strategy</span><span>Medical Films</span><span>Scientific Animation</span><span>Patient Stories</span><span>KOL Content</span><span>Digital Platforms</span>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">What we do</span><h2>Not isolated content.<br>A complete communication system.</h2></div>
+          <p class="lead">Our work begins before the first script and continues after the final export. We help define the narrative, validate the science, create the content and adapt it for every relevant audience and channel.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal"><span class="card-index">01</span><h3>Communication Strategy</h3><p>Positioning, scientific narrative, audience architecture, content ecosystems and launch communication for complex healthcare technologies.</p></article>
+          <article class="card reveal"><span class="card-index">02</span><h3>Medical Films</h3><p>Physician interviews, patient stories, surgical cases, corporate documentaries, educational films and premium international production.</p></article>
+          <article class="card reveal"><span class="card-index">03</span><h3>Scientific Animation</h3><p>Mechanism of Action, Mechanism of Disease, medical devices, regenerative medicine, cell biology and biomedical engineering.</p></article>
+          <article class="card reveal"><span class="card-index">04</span><h3>Patient Communication</h3><p>Responsible patient stories, education platforms, community content and campaigns designed around clarity, dignity and trust.</p></article>
+          <article class="card reveal"><span class="card-index">05</span><h3>Digital Platforms</h3><p>Medical websites, knowledge hubs, clinical libraries, educational ecosystems and modular content built for long-term use.</p></article>
+          <article class="card reveal"><span class="card-index">06</span><h3>Global Production</h3><p>Hospitals, laboratories, universities, operating rooms and field locations coordinated through one creative and production framework.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Our process</span><h2>From scientific complexity to a clear, usable story.</h2></div>
+          <p class="lead">The result may be a film, animation, website or campaign. The process always starts with understanding what matters and why.</p>
+        </div>
+        <div class="process">
+          <div class="process-row reveal"><h3>Understand</h3><p>We review research, evidence, product strategy, regulatory context and stakeholder expectations before proposing a creative direction.</p></div>
+          <div class="process-row reveal"><h3>Structure</h3><p>We identify the central narrative, define priority audiences and build a communication architecture that can support multiple assets and channels.</p></div>
+          <div class="process-row reveal"><h3>Validate</h3><p>Scientific and medical experts are integrated into development so that accuracy is built into the project rather than checked at the end.</p></div>
+          <div class="process-row reveal"><h3>Create</h3><p>Our teams produce film, animation, design, editorial and digital assets as one coordinated system with a single creative standard.</p></div>
+          <div class="process-row reveal"><h3>Deploy</h3><p>We adapt content for websites, congresses, sales teams, investors, social media, patient communities and internal education.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Video portfolio</span><h2>Medical stories.<br>Scientific clarity. Cinematic craft.</h2></div>
+          <p class="lead">A selection of physician interviews, patient films, scientific animation, operating-room production and corporate healthcare stories. Replace the placeholder below with a Vimeo, YouTube or self-hosted showreel.</p>
+        </div>
+
+        <div class="portfolio-shell reveal">
+          <div class="portfolio-window">
+            <!-- Replace this placeholder with:
+            <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            or:
+            <video controls poster="portfolio-poster.jpg"><source src="showreel.mp4" type="video/mp4"></video>
+            -->
+            <div class="portfolio-placeholder">
+              <div class="play-button">▶</div>
+              <h3>Mechanism Media Showreel</h3>
+              <p>Add your Vimeo, YouTube or MP4 link here. The responsive 16:9 window is already prepared for desktop and mobile.</p>
+            </div>
+          </div>
+          <div class="portfolio-caption">
+            <span>Strategy · Medical films · Scientific animation · Patient stories · Global production</span>
+            <a class="button" href="#contact">Request full portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="metrics reveal">
+          <div class="metric"><strong>50+</strong><span>medical and scientific communication projects</span></div>
+          <div class="metric"><strong>10+</strong><span>years working across medicine, science and production</span></div>
+          <div class="metric"><strong>20+</strong><span>countries within our production and expert network</span></div>
+          <div class="metric"><strong>1</strong><span>integrated team from strategy through final delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="quote reveal">
+          <p>Breakthrough science does not create impact by itself. It creates impact when the right people understand what it changes.</p>
+          <small>Mechanism Media principle</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="sticky reveal"><span class="eyebrow">About</span><h2>Built for projects where science, business and human experience meet.</h2></div>
+        <div class="about-copy reveal">
+          <p>Mechanism Media is an international scientific and medical communication studio based in Bratislava and working worldwide.</p>
+          <p>We were built around a simple observation: complex healthcare projects rarely need “just a video.” They need a clear explanation of why a technology matters, evidence that makes the explanation credible, and a communication system that can work across multiple audiences.</p>
+          <p>That is why our team combines consulting, medical research, creative direction, filmmaking, animation, design and digital production. We can enter a project at the strategic stage, at the production stage, or help connect both.</p>
+          <p>We work with pharmaceutical companies, biotechnology businesses, medical device developers, scientific organizations and healthcare brands communicating with physicians, patients, investors and partners.</p>
+          <a class="button" href="#contact">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow" style="color:#173b2b">Contact</span>
+            <h2>Let’s make the science clear.</h2>
+            <p class="lead">Tell us what you are developing, launching or trying to explain. We will help define the right communication format and project structure.</p>
+            <p><strong>hello@mechanism.media</strong><br>Bratislava, Slovakia<br>International projects worldwide</p>
+          </div>
+          <form onsubmit="event.preventDefault(); alert('Thank you. Connect this form to your email or CRM before publishing.');">
+            <input aria-label="Name" placeholder="Your name" required>
+            <input aria-label="Company" placeholder="Company">
+            <input aria-label="Email" type="email" placeholder="Email" required>
+            <textarea aria-label="Project description" placeholder="Tell us about your project"></textarea>
+            <button class="button dark" type="submit">Send inquiry ↗</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>© 2026 Mechanism Media s.r.o.</div>
+      <div>Scientific communication · Film · Animation · Digital</div>
+      <div><a href="#">LinkedIn</a> · <a href="mailto:hello@mechanism.media">Email</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
